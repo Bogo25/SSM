@@ -9,15 +9,28 @@ from PIL import Image
 characters = []
 sell = []
 keep = []
+driver = ''
 
+def create_driver(browser):
+    if browser.lower() == "firefox":
+        options = webdriver.FirefoxOptions()
+        options.add_argument("-headless")
+        options.set_preference("permissions.default.image", 2)
+
+        return webdriver.Firefox(options=options)
+
+    elif browser.lower() == "chrome":
+        options = webdriver.ChromeOptions()
+        options.add_argument("--headless")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--blink-settings=imagesEnabled=false")
+
+        return webdriver.Chrome(options=options)
+
+    else:
+        raise ValueError("Unsupported browser. Use firefox or chrome.")
 
 def get_mudae_image(character_name):
-    options = webdriver.FirefoxOptions()
-    options.add_argument("-headless")
-    options.set_preference("permissions.default.image", 2)
-
-    driver = webdriver.Firefox(options=options)
-
     try:
         name = quote(character_name, safe="")
         url = f"https://mudae.net/character/{name}"
@@ -58,11 +71,17 @@ def display(name):
 
 
 if __name__ == "__main__":
-    print("Give character names, seperated by line. End with empty line")
-    x = input()
-    while x:
-        characters.append(x)
-        x = input()
+    driver = input('Is Chrome (1) or Firefox (2) installed?')
+    if driver == "1":
+        driver = create_driver('Chrome')
+    else:
+        driver = create_driver('Firefox')
+
+    print("\nGive character names, seperated by line. End with empty line")
+    character = input()
+    while character:
+        characters.append(character)
+        character = input()
 
     for character in characters:
         print('Loading...')
@@ -79,5 +98,3 @@ if __name__ == "__main__":
     print('\n\n'
           '$note', '$'.join(sell), '$sell',
           '\n$note', '$'.join(keep), 'keep\n')
-
-
