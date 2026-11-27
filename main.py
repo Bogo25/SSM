@@ -83,22 +83,25 @@ if __name__ == "__main__":
         characters.append(character)
         character = input()
 
-    for character in characters:
-        print('Loading...')
-        display(character)
-        print(character)
+    try:
+        for character in characters:
+            print('Loading...')
+            display(character)
+            print(character)
 
-        action = input("Keep(k) or sell(s): ").lower()
-        while 's' != action or action != 'k':
-            if 'k' == action:
-                keep.append(character)
-                break
-            elif 's' == action:
-                sell.append(character)
-                break
+            action = ''
+            while True:
+                if 'k' == action:
+                    keep.append(character)
+                    break
+                elif 's' == action:
+                    sell.append(character)
+                    break
 
-            action = input("Keep (k) or sell (s): ").lower()
+                action = input("Keep (k) or sell (s): ").lower()
 
-    print('\n\n'
-          '$note', '$'.join(sell), '$sell',
-          '\n$note', '$'.join(keep), 'keep\n')
+        print('\n\n'
+              '$note', '$'.join(sell), '$sell',
+              '\n$note', '$'.join(keep), '$keep\n')
+    finally:
+        driver.quit()
