@@ -71,7 +71,7 @@ def display(name):
 
 
 if __name__ == "__main__":
-    driver = input('Is Chrome (1) or Firefox (2) installed?')
+    driver = input('Is Chrome (1) or Firefox (2) installed? ')
     if driver == "1":
         driver = create_driver('Chrome')
     else:
@@ -88,12 +88,14 @@ if __name__ == "__main__":
         display(character)
         print(character)
 
-        action = input()
+        action = input("Keep(k) or sell(s): ").lower()
         while 's' != action.lower() or action.lower() != 'k':
-            if 'k' == input("Keep(k) or sell(s): ").lower():
+            if 'k' == action:
                 keep.append(character)
             else:
                 sell.append(character)
+
+            action = input("Keep (k) or sell (s): ").lower()
 
     print('\n\n'
           '$note', '$'.join(sell), '$sell',
