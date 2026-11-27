@@ -89,7 +89,7 @@ if __name__ == "__main__":
         print(character)
 
         action = input()
-        while 's' == action.lower() or action.lower() == 'k':
+        while 's' != action.lower() or action.lower() != 'k':
             if 'k' == input("Keep(k) or sell(s): ").lower():
                 keep.append(character)
             else:
