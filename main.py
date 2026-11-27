@@ -68,13 +68,16 @@ if __name__ == "__main__":
         print('Loading...')
         display(character)
         print(character)
-        if 'k' == input("Keep(k) or sell (anything else): ").lower():
-            keep.append(character)
-        else:
-            sell.append(character)
+
+        action = input()
+        while 's' != action.lower() != 'k':
+            if 'k' == input("Keep(k) or sell(s): ").lower():
+                keep.append(character)
+            else:
+                sell.append(character)
 
     print('\n\n'
-          'note', '$'.join(sell), '$sell\n',
-          'note', '$'.join(keep), 'keep\n')
+          '$note', '$'.join(sell), '$sell',
+          '\n$note', '$'.join(keep), 'keep\n')
 
 
