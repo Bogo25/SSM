@@ -48,7 +48,7 @@ def get_mudae_image(character_name):
         return None
 
     finally:
-        driver.quit()
+        pass
 
 def display(name):
     response = requests.get(get_mudae_image(name))
