@@ -69,6 +69,8 @@ def display(name):
 
         print("\033[0m")
 
+    return False
+
 
 if __name__ == "__main__":
     driver = input('Is Chrome (1) or Firefox (2) installed? ')
@@ -86,7 +88,11 @@ if __name__ == "__main__":
     try:
         for character in characters:
             print('Loading...')
-            display(character)
+            try:
+                display(character.replace('(', '{').replace(')', '}'))
+            except requests.exceptions.MissingSchema as e:
+                print(e, 'Or most probably the character is rated 18+', sep='\n')
+
             print(character)
 
             action = ''
