@@ -8,6 +8,7 @@ A python script that interactively asks whether you want to keep a character fro
 2. **Choose to keep or sell:** The script retrieves and displays each character's image. Then you are prompted to either keep or sell it. With 'k' you add it to the list for characters to sell and with 's' to the other.
 3. **Copy generated commands**
 
+
 \*There is a chance you get an error when trying to display an image. In most cases, this happens
 because Mudae doesn't allow you to access pages that are rated 18+ without an account.\
 \**Images are resized so that they fit in the console. I believe it should work on windows too.
