@@ -29,4 +29,6 @@ And run it with:
 ```bash
 python main.py
 ```
-On **Windows**, download both 
+On **Windows**, download the zip, extract it and run **run.bat**
+<img width="1280" height="910" alt="image" src="https://github.com/user-attachments/assets/3f64bf7c-868b-4ba3-94e8-bae6e570ba8b" />
+
