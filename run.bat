@@ -30,6 +30,8 @@ if errorlevel 1 (
 echo.
 echo Starting script...
 echo.
+clc
+
 
 "%PYTHON%" main.py
 
