@@ -1,4 +1,3 @@
-
 @echo off
 title Sort to Sell Mudae Characters
 
@@ -7,26 +6,22 @@ echo   Sort to Sell Mudae Characters
 echo ================================
 echo.
 
-REM Check Python Launcher
-py --version >nul 2>&1
+REM Find Python executable
+for /f "delims=" %%i in ('py -c "import sys; print(sys.executable)"') do set "PYTHON=%%i"
 
-if errorlevel 1 (
-    echo Python is not installed!
-    echo Download it from https://www.python.org/downloads/
+if not defined PYTHON (
+    echo Could not locate Python!
     pause
     exit /b 1
 )
 
-echo Python detected:
-py --version
-
+echo Using: %PYTHON%
 echo.
-echo Installing dependencies...
 
-py -m pip install selenium pillow requests
+echo Installing dependencies...
+"%PYTHON%" -m pip install selenium pillow requests
 
 if errorlevel 1 (
-    echo.
     echo Failed to install dependencies.
     pause
     exit /b 1
@@ -36,7 +31,7 @@ echo.
 echo Starting script...
 echo.
 
-py main.py
+"%PYTHON%" main.py
 
 echo.
 echo Script finished.
