@@ -7,7 +7,7 @@ echo   Sort to Sell Mudae Characters
 echo ================================
 echo.
 
-where python >nul 2>nul
+where py >nul 2>nul
 if %errorlevel% neq 0 (
     echo Python is not installed!
     echo Download it from https://www.python.org/downloads/
@@ -17,7 +17,7 @@ if %errorlevel% neq 0 (
 
 echo Checking dependencies...
 
-python -m pip install selenium pillow requests
+py -m pip install selenium pillow requests
 
 if %errorlevel% neq 0 (
     echo.
@@ -30,7 +30,7 @@ echo.
 echo Starting script...
 echo.
 
-python main.py
+py main.py
 
 echo.
 echo Script finished.
