@@ -108,6 +108,6 @@ if __name__ == "__main__":
 
         print('\n\n'
               '$note', '$'.join(sell), '$sell',
-              '\n$note', '$'.join(keep), '$keep\n')
+              '\n\n$note', '$'.join(keep), '$keep\n')
     finally:
         driver.quit()
